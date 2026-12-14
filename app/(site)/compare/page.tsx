@@ -24,7 +24,7 @@ export default function ComparePage({ searchParams }: PageProps<"/compare">) {
       <header className="page-head wrap">
         <ol className="crumbs"><li><Link href="/">Home</Link></li><li><Link href="/treks">Treks</Link></li><li>Compare</li></ol>
         <h1 className="display display--lg">Compare treks</h1>
-        <p className="lede">Choose two or three Pala Trekking treks. Every value comes from the same structured fields.</p>
+        <p className="lede">Two treks, side by side: price, days, maximum altitude, difficulty, walking hours and starting city. If you are choosing between a first trek and a bigger goal, this is the fastest honest way to decide.</p>
       </header>
       <section className="wrap" style={{ paddingBottom: "var(--sc-section)" }}>
         <Suspense fallback={<CompareSkeleton />}>

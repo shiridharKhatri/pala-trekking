@@ -24,25 +24,79 @@ async function Body({ params }: { params: Promise<{ ref: string }> }) {
   );
   if (!b) notFound();
   return (
-    <>
-      <header className="page-head wrap">
-        <h1 className="display display--lg">Request received</h1>
-        <p className="lede">Thank you. Your booking request has been saved. It is not yet confirmed: the team will check availability and contact you by email to confirm and arrange payment.</p>
-      </header>
-      <section className="wrap" style={{ paddingBottom: "var(--sc-section)" }}>
-        <div className="success-box" style={{ maxWidth: "40rem", display: "grid", gap: "var(--sc-4)" }}>
-          <p className="label" style={{ margin: 0 }}>Reference</p>
-          <p className="display display--md mono" style={{ margin: 0 }}>{b.ref}</p>
-          <dl className="facts" style={{ gridTemplateColumns: "1fr 1fr" }}>
-            <div><dt>Trek</dt><dd>{b.trekName}</dd></div>
-            <div><dt>Start</dt><dd>{b.departureDate ? date(b.departureDate) : `Preferred ${date(b.preferredDate)}`}</dd></div>
-            <div><dt>Travellers</dt><dd>{b.travellers}</dd></div>
-            <div><dt>Total requested</dt><dd>{money(b.total, b.currency)}<small>{b.addOns?.length ? `includes ${b.addOns.map((a: { name: string }) => a.name).join(", ")}` : "no optional experiences"}</small></dd></div>
+    <main className="confirm-page wrap">
+      <div className="confirm-shell">
+        <header className="confirm-header">
+          <span className="confirm-badge">Request Received</span>
+          <h1 className="display">Booking request received</h1>
+          <p className="confirm-lede">
+            Thank you. Your request is saved. Our expedition team will review guide availability,
+            permit slots, and reach out by email to confirm dates and arrange payment.
+          </p>
+        </header>
+
+        <article className="confirm-card" aria-label="Booking Request Summary">
+          <div className="confirm-card__head">
+            <div className="confirm-ref-group">
+              <span className="confirm-ref-label">Booking Reference</span>
+              <p className="confirm-ref-val">{b.ref}</p>
+            </div>
+            <span className="confirm-status-tag">Pending Confirmation</span>
+          </div>
+
+          <dl className="confirm-card__body">
+            <div className="confirm-item">
+              <dt>Trek</dt>
+              <dd>{b.trekName}</dd>
+            </div>
+            <div className="confirm-item">
+              <dt>Start Date</dt>
+              <dd>{b.departureDate ? date(b.departureDate) : `Preferred ${date(b.preferredDate)}`}</dd>
+            </div>
+            <div className="confirm-item">
+              <dt>Travellers</dt>
+              <dd>{b.travellers} {b.travellers === 1 ? "person" : "people"}</dd>
+            </div>
+            <div className="confirm-item">
+              <dt>Estimated Total</dt>
+              <dd>
+                {money(b.total, b.currency)}
+                <small>
+                  {b.addOns?.length
+                    ? `Includes ${b.addOns.map((a: { name: string }) => a.name).join(", ")}`
+                    : "Base trek package"}
+                </small>
+              </dd>
+            </div>
           </dl>
-          <p className="prose" style={{ margin: 0 }}>Keep this reference for any questions. Email notifications are not yet connected on this preview, so the team will see your request in the booking panel.</p>
-          <div><Link className="btn btn--ghost" href="/treks">Back to treks</Link></div>
+
+          <aside className="confirm-timeline">
+            <h2 className="confirm-timeline__title">What happens next</h2>
+            <ol className="confirm-steps">
+              <li className="confirm-step">
+                <span className="confirm-step__num">01 · Done</span>
+                <strong>Request Saved</strong>
+                <span>Your booking parameters and reference are recorded.</span>
+              </li>
+              <li className="confirm-step">
+                <span className="confirm-step__num" style={{ color: "var(--warn)" }}>02 · In Review</span>
+                <strong>Availability Check</strong>
+                <span>Team verifies guide rosters and tea-house permits.</span>
+              </li>
+              <li className="confirm-step">
+                <span className="confirm-step__num" style={{ color: "var(--sc-ink-soft)" }}>03 · Next</span>
+                <strong>Confirmation & Payment</strong>
+                <span>You will receive an email invoice to confirm the trip.</span>
+              </li>
+            </ol>
+          </aside>
+        </article>
+
+        <div className="confirm-actions">
+          <Link className="btn btn--small" href="/treks">Browse more treks</Link>
+          <Link className="btn btn--ghost btn--small" href="/">Return home</Link>
         </div>
-      </section>
-    </>
+      </div>
+    </main>
   );
 }

@@ -5,18 +5,24 @@ import { TrekCard } from "@/components/TrekCard";
 import { DepartureBoard } from "@/components/DepartureBoard";
 import { Price } from "@/components/CurrencyProvider";
 import {
-  getGateways, getPublicDepartures, getPublishedExperiences, getPublishedTreks, getRegions, getSettings,
+  getFaqs, getGateways, getPublicDepartures, getPublishedExperiences, getPublishedTreks, getRegions, getSettings,
 } from "@/lib/data/public";
 import { metres } from "@/lib/format";
 
 export default async function Home() {
-  const [settings, treks, gateways, regions, departures, experiences] = await Promise.all([
-    getSettings(), getPublishedTreks(), getGateways(), getRegions(), getPublicDepartures(), getPublishedExperiences(),
+  const [settings, treks, gateways, regions, departures, experiences, faqs] = await Promise.all([
+    getSettings(), getPublishedTreks(), getGateways(), getRegions(), getPublicDepartures(), getPublishedExperiences(), getFaqs(),
   ]);
   const home = settings.home;
   const featured = treks.filter((t) => t.featured).slice(0, 6);
   const regionName = (id: string) => regions.find((r) => r.id === id)?.name;
   const closeTrek = treks.find((t) => t.gateway === "pokhara") ?? treks[0];
+  const faqPreview = [
+    faqs.find((f) => /confirmed booking/i.test(f.question)),
+    faqs.find((f) => /how do i pay|when.*pay/i.test(f.question)),
+    faqs.find((f) => /full price|which currency/i.test(f.question)),
+  ].filter((f): f is (typeof faqs)[number] => Boolean(f));
+  const previewFaqs = faqPreview.length ? faqPreview : faqs.slice(0, 3);
 
   return (
     <ScrollStage>
@@ -49,10 +55,27 @@ export default async function Home() {
             <p className="lede">{home.heroSubtitle}</p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
               <Link href="/treks" className="btn">Find a trek</Link>
-              <Link href="/departures" className="btn btn--ghost" style={{ color: "#f4f5f0", borderColor: "rgba(255,255,255,0.4)" }}>Departures</Link>
+              <Link href="/departures" className="btn btn--ghost" style={{ color: "#f4f5f0", borderColor: "rgba(255,255,255,0.4)" }}>See the departure board</Link>
             </div>
           </div>
           <p className="hero__second" data-sc-cue="0.55 1 0.2 0.1">{home.heroSecondLine}</p>
+        </div>
+      </section>
+
+      {/* ---- 1b. Honest intro & How it works ---- */}
+      <section className="section--tight" aria-labelledby="how-title">
+        <div className="wrap trust">
+          <div data-sc-in data-sc-stagger="60">
+            <h2 id="how-title" className="display display--md">How it works</h2>
+            <p className="lede" style={{ marginTop: "1rem" }}>
+              Pala Trekking runs small-group treks in Nepal from Kathmandu and Pokhara. We do not list dozens of routes we rarely walk. We run four treks we know day by day - Everest Base Camp, Langtang Valley, Annapurna Base Camp and Ghorepani Poon Hill - and we show you the full price, the full itinerary, the altitude profile and the remaining places on each departure before you commit to anything.
+            </p>
+          </div>
+          <ol data-sc-in data-sc-stagger="70">
+            <li><h3>Choose your trek</h3><p>Compare all four side by side on price, days, altitude and difficulty.</p></li>
+            <li><h3>Request a booking</h3><p>Send a request for your departure date. No payment is taken at this stage.</p></li>
+            <li><h3>We confirm</h3><p>We confirm availability and details with you directly before anything is booked.</p></li>
+          </ol>
         </div>
       </section>
 
@@ -162,6 +185,23 @@ export default async function Home() {
           </ol>
         </div>
       </section>
+
+      {/* ---- 6b. FAQ preview ---- */}
+      {previewFaqs.length > 0 && (
+        <section className="section" aria-labelledby="faq-preview-title">
+          <div className="wrap trust">
+            <div data-sc-in data-sc-stagger="60">
+              <h2 id="faq-preview-title" className="display display--lg">Questions before you book</h2>
+              <p style={{ marginTop: "1rem" }}><Link className="link-arrow" href="/faqs">See all FAQs</Link></p>
+            </div>
+            <ol data-sc-in data-sc-stagger="70">
+              {previewFaqs.map((f) => (
+                <li key={f.id}><h3>{f.question}</h3><p>{f.answer}</p></li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {/* ---- 7. Close ---- */}
       <section className="close" aria-labelledby="close-title">

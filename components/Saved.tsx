@@ -76,7 +76,7 @@ export function SavedList({ children, slugs }: { children: ReactNode; slugs: str
       <style>{rules}</style>
       {list.length === 0 ? (
         <div className="empty" style={{ display: "grid", gap: "var(--sc-4)", justifyItems: "start" }}>
-          <p style={{ margin: 0 }}>Nothing saved yet. Tap the heart on any trek to keep it here. Your shortlist stays in this browser only.</p>
+          <p style={{ margin: 0 }}>No saved treks yet. Tap the heart on any trek to keep it here while you decide. Your shortlist is stored only in this browser - we do not see it, and it is not an account.</p>
           <Link className="btn btn--small" href="/treks">Browse treks</Link>
         </div>
       ) : (

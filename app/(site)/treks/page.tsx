@@ -32,7 +32,7 @@ export default function TreksPage({ searchParams }: PageProps<"/treks">) {
       <header className="page-head wrap">
         <ol className="crumbs"><li><Link href="/">Home</Link></li><li>Treks</li></ol>
         <h1 className="display display--lg">Treks in Nepal</h1>
-        <p className="lede">Every trek starts from Kathmandu or Pokhara. Filter by what matters to you, then compare up to three.</p>
+        <p className="lede">Four treks, honestly described. Filter by starting city, region, difficulty, duration, travel month or price to find the trek that fits your time, your fitness and your budget. Every price is the full trek price - check each trek page for exactly what is included.</p>
       </header>
       <section className="wrap" style={{ paddingBottom: "var(--sc-section)" }}>
         <Suspense fallback={<CatalogueSkeleton />}>
@@ -135,6 +135,9 @@ async function Catalogue({ searchParams }: { searchParams: Promise<SP> }) {
             {pageItems.map((t, i) => <TrekCard key={t.id} trek={t} regionName={regionName(t.regionId)} priority={i < 2 && pg.page === 1} />)}
           </div>
           <Pagination p={pg} path="/treks" params={sp} noun="treks" />
+          <p className="lede" style={{ marginTop: "var(--sc-6)" }}>
+            Not sure which one? <Link href="/compare">Compare treks side by side</Link>, or check the <Link href="/departures">departure board</Link> for dates that are already confirmed.
+          </p>
           </>
         ) : (
           <div className="empty">

@@ -77,10 +77,10 @@ if (!(await empty("treks"))) {
   // ------------------------------------------------------------- gateways --
   await db.collection("gateways").insertMany([
     { slug: "kathmandu", name: "Kathmandu", elevationM: 1400, order: 1,
-      summary: "Nepal's capital and the starting city for the Everest and Langtang regions. Most international arrivals land here.",
+      summary: "Two of our four treks start in Kathmandu. Everest Base Camp begins with the mountain flight to Lukla, and Langtang Valley is a drive away - no internal flight needed. If you are arriving in Nepal through Kathmandu and want to start trekking straight away, start here.",
       image: photo("boudha", "The white dome and gilded spire of Boudhanath Stupa in Kathmandu under a grey sky", "Boudhanath, Kathmandu") },
     { slug: "pokhara", name: "Pokhara", elevationM: 822, order: 2,
-      summary: "A lakeside city in central Nepal and the starting point for treks in the Annapurna region.",
+      summary: "Pokhara, at about 822 m on Phewa Lake, is the natural base for the Annapurna region. Both of our Pokhara treks start here - Annapurna Base Camp and the short Ghorepani Poon Hill trek - so you can be on the trail without returning to Kathmandu first.",
       image: photo("phewa", "Phewa Lake in Pokhara with forested hills and snow peaks behind", "Phewa Lake, Pokhara") },
   ]);
 
@@ -158,12 +158,12 @@ if (!(await empty("treks"))) {
       pickupPoint: "Hotel in Kathmandu (Thamel area)", trailhead: "Lukla", destination: "Everest Base Camp and Kala Patthar",
       endingPoint: "Lukla", returnCity: "Kathmandu",
       durationDays: 14, difficulty: "strenuous", maxAltitudeM: 5644, bestSeason: "Mar to May, Oct to Nov",
-      walkingHoursMin: 4, walkingHoursMax: 8, basePrice: 1650,
-      summary: "Fly to Lukla and walk the Khumbu valley through Namche and Tengboche to Everest Base Camp, with a sunrise climb of Kala Patthar.",
-      overview: "This route follows the Dudh Koshi and Imja valleys from Lukla to the foot of the Khumbu Icefall. It builds altitude gradually, with two acclimatisation days at Namche Bazaar and Dingboche, before the highest days at Lobuche, Gorak Shep and Kala Patthar. The return descends quickly through Pheriche and Namche to Lukla for the flight to Kathmandu.",
-      highlights: ["Sherpa villages of Namche Bazaar and Khumjung", "Tengboche Monastery", "Everest Base Camp at about 5,364 m", "Sunrise view of Everest from Kala Patthar"],
+      walkingHoursMin: 5, walkingHoursMax: 8, basePrice: 1650,
+      summary: "Fourteen days into the heart of the Khumbu through Namche Bazaar and Tengboche to Everest Base Camp (5,364 m) and Kala Patthar (5,644 m).",
+      overview: "Fourteen days into the heart of the Khumbu, following the classic trail through Namche Bazaar and Tengboche to Everest Base Camp (5,364 m) and the viewpoint of Kala Patthar (5,644 m). This is a strenuous, high-altitude trek that rewards proper preparation - our itinerary builds in acclimatisation, and our trek pages show you the altitude profile before you book so you know exactly what each day asks of you.",
+      highlights: ["Everest Base Camp", "Kala Patthar at sunrise", "Namche Bazaar", "Tengboche monastery", "Sherpa culture in the Khumbu"],
       fitness: "Good aerobic fitness and experience of multi-day hill walking. Several days exceed 4,000 m, where effort feels much harder than at sea level.",
-      travellerProfile: "Fit trekkers with some mountain walking experience who want the classic high route of the Khumbu.",
+      travellerProfile: "Experienced walkers with good fitness and a long-held goal.",
       itinerary: [
         day(1, "Kathmandu airport", "Kathmandu", "Arrival, transfer to hotel and trek briefing.", null, "", 1400, "ktm"),
         day(2, "Kathmandu", "Phakding", "Morning flight to Lukla, then a gentle descent along the Dudh Koshi. Flights may operate from Ramechhap (Manthali) in peak seasons.", 8, "3 to 4 h", 2610, "phakding"),
@@ -203,11 +203,11 @@ if (!(await empty("treks"))) {
       endingPoint: "Jhinu Danda / Siwai", returnCity: "Pokhara",
       durationDays: 10, difficulty: "challenging", maxAltitudeM: 4130, bestSeason: "Mar to May, Oct to Nov",
       walkingHoursMin: 4, walkingHoursMax: 7, basePrice: 980,
-      summary: "From Pokhara through Gurung villages and bamboo forest into the Annapurna Sanctuary, a ring of peaks around base camp at 4,130 m.",
-      overview: "The trail climbs from the terraced Gurung village of Ghandruk to Chhomrong, then follows the Modi Khola gorge through forest to Deurali and Machhapuchhre Base Camp. The final morning enters the Sanctuary, an amphitheatre of Annapurna I, Hiunchuli and Machhapuchhre. The descent finishes at the Jhinu Danda hot springs.",
-      highlights: ["Gurung villages of Ghandruk and Chhomrong", "Bamboo and rhododendron forest of the Modi Khola", "Sunrise inside the Annapurna Sanctuary", "Natural hot springs at Jhinu Danda"],
+      summary: "Ten days from Pokhara through terraced farmland and bamboo forest into the Annapurna Sanctuary at 4,130 m, ringed by 7,000 m peaks.",
+      overview: "Ten days from Pokhara into the Annapurna Sanctuary - a natural amphitheatre ringed by 7,000 m peaks. You walk through terraced farmland and bamboo forest, past Machhapuchhre Base Camp, and finish standing at Annapurna Base Camp (4,130 m) with Annapurna I above you. Challenging, varied, and the most complete mountain experience you can fit into ten days.",
+      highlights: ["The Annapurna Sanctuary", "Annapurna I and Machhapuchhre", "Terraced villages and bamboo forest", "Natural hot springs on the descent (route permitting)"],
       fitness: "Regular hill walking fitness. The route has long stone staircases, especially around Chhomrong.",
-      travellerProfile: "Trekkers who want high mountain scenery on a shorter route that starts close to Pokhara.",
+      travellerProfile: "Fit walkers who want high mountains without the altitude of Everest.",
       itinerary: [
         day(1, "Pokhara", "Pokhara", "Arrival in Pokhara and trek briefing.", null, "", 822, "pkr"),
         day(2, "Pokhara", "Ghandruk", "Drive to Kimche and walk up to Ghandruk.", 6, "3 to 4 h", 1940, "ghandruk"),
@@ -241,12 +241,12 @@ if (!(await empty("treks"))) {
       pickupPoint: "Hotel in Pokhara (Lakeside)", trailhead: "Nayapul", destination: "Poon Hill viewpoint",
       endingPoint: "Ghandruk", returnCity: "Pokhara",
       durationDays: 5, difficulty: "moderate", maxAltitudeM: 3210, bestSeason: "Mar to May, Oct to Dec",
-      walkingHoursMin: 3, walkingHoursMax: 6, basePrice: 520,
-      summary: "A short loop from Pokhara through rhododendron forest to the Poon Hill sunrise over Dhaulagiri and the Annapurnas.",
-      overview: "A compact trek that suits limited time. It climbs the stone staircase to Ulleri and Ghorepani, makes a pre-dawn walk to Poon Hill for sunrise, then crosses forested ridges via Tadapani to the Gurung village of Ghandruk.",
-      highlights: ["Sunrise over Dhaulagiri and Annapurna South from Poon Hill", "Rhododendron forest, flowering in spring", "Ghandruk village"],
+      walkingHoursMin: 3, walkingHoursMax: 7, basePrice: 520,
+      summary: "In five days from Pokhara you climb through rhododendron forest and Gurung villages to Poon Hill for a sunrise panorama over Dhaulagiri, Annapurna I and Machhapuchhre.",
+      overview: "The best short trek in Nepal. In five days from Pokhara you climb through rhododendron forest and Gurung villages to Poon Hill, for a sunrise panorama that takes in Dhaulagiri, Annapurna I and Machhapuchhre. Moderate walking, comfortable teahouses, and a high point of 3,210 m make this the right first Himalayan trek - and a perfect add-on to a longer Nepal trip.",
+      highlights: ["Sunrise from Poon Hill (3,210 m)", "Rhododendron forests", "Gurung villages", "Views of Dhaulagiri, Annapurna and Machhapuchhre", "Only 5 days, starting and ending in Pokhara"],
       fitness: "Moderate fitness. Expect long staircases on day one.",
-      travellerProfile: "First-time trekkers, families with older children and anyone with under a week.",
+      travellerProfile: "First-time trekkers, short holidays, photographers.",
       itinerary: [
         day(1, "Pokhara", "Ulleri", "Drive to Nayapul and climb through Tikhedhunga to Ulleri.", 10, "5 to 6 h", 2020, "ulleri"),
         day(2, "Ulleri", "Ghorepani", "Through forest to the ridge village of Ghorepani.", 7, "4 to 5 h", 2860, "ghorepani"),
@@ -275,11 +275,11 @@ if (!(await empty("treks"))) {
       endingPoint: "Syabrubesi", returnCity: "Kathmandu",
       durationDays: 8, difficulty: "moderate", maxAltitudeM: 4773, bestSeason: "Mar to May, Oct to Nov",
       walkingHoursMin: 3, walkingHoursMax: 7, basePrice: 690,
-      summary: "Reached by road from Kathmandu, the Langtang valley climbs from forest to yak pastures and glaciers at Kyanjin Gompa.",
-      overview: "No flights are needed. After a long drive to Syabrubesi, the trail follows the Langtang Khola through forest to Lama Hotel, opens into the upper valley at Langtang village and ends among glaciers at Kyanjin Gompa. A rest day allows a climb of Kyanjin Ri before the return by the same trail.",
-      highlights: ["Road access from Kathmandu", "Tamang culture and the rebuilt Langtang village", "Kyanjin Gompa and its cheese factory", "Optional climb of Kyanjin Ri"],
+      summary: "The closest great trek to Kathmandu: eight days up the Langtang Valley through rebuilt Tamang villages to Kyanjin Gompa and Kyanjin Ri (4,773 m).",
+      overview: "The closest great trek to Kathmandu. Eight days up the Langtang Valley - the \"valley of glaciers\" - through Tamang villages rebuilt after the 2015 earthquake, to Kyanjin Gompa and the viewpoint of Kyanjin Ri (4,773 m). Moderate walking, rich culture, and big mountain scenery without a flight or a long drive to the trailhead.",
+      highlights: ["Kyanjin Gompa and Kyanjin Ri", "Tamang culture and hospitality", "Langtang Lirung views", "Closest major trek to Kathmandu"],
       fitness: "Moderate fitness. The Kyanjin Ri climb is steep and optional.",
-      travellerProfile: "Trekkers who prefer to avoid mountain flights and want a high valley in about a week.",
+      travellerProfile: "Walkers short on time who still want a real high-valley trek and living culture.",
       itinerary: [
         day(1, "Kathmandu", "Syabrubesi", "Long drive north via Dhunche.", null, "7 to 8 h drive", 1460, "syabru"),
         day(2, "Syabrubesi", "Lama Hotel", "Along the Langtang Khola through forest.", 11, "6 h", 2480, "lamahotel"),
@@ -307,18 +307,18 @@ if (!(await empty("treks"))) {
   // ---------------------------------------------------------- experiences --
   await db.collection("experiences").insertMany([
     {
-      slug: "bandipur-heritage-night", name: "Bandipur heritage night", location: "Bandipur, Tanahun", status: "published", sample: true,
-      summary: "A night in a preserved Newar hill town on the road between Kathmandu and Pokhara.",
-      description: "Bandipur sits on a ridge above the Kathmandu to Pokhara highway. Its traffic-free main street of brick merchant houses makes a quiet stop on the way to or from your trek. The experience adds one night and the road transfer via Bandipur.",
+      slug: "bandipur-heritage-night", name: "Bandipur heritage night", location: "Bandipur, Tanahun", status: "published", sample: false,
+      summary: "A night in Bandipur, the preserved Newari hill town between Kathmandu and Pokhara - traffic-free main street, traditional architecture, and Himalayan views from the ridge. An easy, cultural pause before or after your trek.",
+      description: "A night in Bandipur, the preserved Newari hill town between Kathmandu and Pokhara - traffic-free main street, traditional architecture, and Himalayan views from the ridge. An easy, cultural pause before or after your trek.\n\nThe experience adds one night in a Bandipur guesthouse and routes your road transfer via Bandipur.",
       image: photo("bandipur", "Bandipur's hillside houses below a green ridge", "Bandipur"), gallery: [],
       durationNights: 1, inclusions: ["One night in a guesthouse in Bandipur", "Dinner and breakfast", "Road transfer routed via Bandipur"],
       price: 85, eligibleTrekIds: [T.abc, T.poon, T.langtang].map(String),
       availableFrom: null, availableTo: null, capacityNote: "Subject to guesthouse availability.",
     },
     {
-      slug: "chitwan-wildlife-stay", name: "Chitwan wildlife stay", location: "Chitwan National Park, Terai", status: "published", sample: true,
-      summary: "Two nights at the edge of Chitwan National Park after your trek, in the lowland jungle of southern Nepal.",
-      description: "Chitwan National Park is a UNESCO World Heritage Site in Nepal's Terai lowlands, home to the greater one-horned rhinoceros. This add-on spends two nights in Sauraha with guided park activities, then returns you to Kathmandu or Pokhara.",
+      slug: "chitwan-wildlife-stay", name: "Chitwan wildlife stay", location: "Sauraha, Chitwan", status: "published", sample: false,
+      summary: "Two nights in Sauraha, gateway to Chitwan National Park - Nepal's lowland jungle, home to one-horned rhino, gharial and, with luck, Bengal tiger. The complete contrast to the mountains: warm, green and slow.",
+      description: "Two nights in Sauraha, gateway to Chitwan National Park - Nepal's lowland jungle, home to one-horned rhino, gharial and, with luck, Bengal tiger. The complete contrast to the mountains: warm, green and slow.\n\nIncludes guided park activities and road transfers back to Kathmandu or Pokhara.",
       image: photo("chitwan", "A young greater one-horned rhinoceros lying on a forest track in Chitwan", "Chitwan National Park"), gallery: [],
       durationNights: 2, inclusions: ["Two nights in a lodge in Sauraha", "All meals", "Guided park activities and park entry", "Road transfers"],
       price: 240, eligibleTrekIds: [T.ebc, T.abc, T.poon, T.langtang].map(String),
@@ -365,8 +365,8 @@ if (await empty("settings")) {
 if (await empty("pages")) {
   const draft = (who) => `## Draft\n\nThis page is a draft placeholder. ${who}`;
   await db.collection("pages").insertMany([
-    { slug: "about", title: "About Pala Trekking", draft: true, seoDescription: "About Pala Trekking, trekking services in Nepal.",
-      body: `${draft("Company history, licences, registration and team details must be supplied by Himalayan Yogini and will not be invented.")}\n\n## What this site does\n\nPala Trekking organises treks from Kathmandu and Pokhara. Each package lists its full itinerary, the altitude of each overnight stop, what is included and what is not, so you can decide before contacting us.` },
+    { slug: "about", title: "About Pala Trekking", draft: true, seoDescription: "Pala Trekking is a small trekking company based in Nepal running four treks from Kathmandu and Pokhara.",
+      body: "Pala Trekking is a small trekking company based in Nepal. We run four treks - Everest Base Camp, Langtang Valley, Annapurna Base Camp and Ghorepani Poon Hill - from Kathmandu and Pokhara, and we built this website on one principle: show everything before you book.\n\nFull prices, full itineraries, altitude profiles, live departure numbers, and the cancellation policy in plain language. We are connected with Himalayan Yogini, and we bring the same approach - small groups, honest planning, and care for the mountains and the people who live in them.\n\n## Company details pending\n\nFounding story, owner/director details, team, company registration and tourism licence numbers will be published here once confirmed." },
     { slug: "terms", title: "Terms of Booking", draft: true, seoDescription: "Terms that apply to booking requests made through Pala Trekking.",
       body: `${draft("Final terms require review by Himalayan Yogini and their legal adviser.")}\n\n## Booking requests\n\nSubmitting the booking form sends a booking request. It is not a confirmed booking or a payment. We review availability and contact you to confirm the booking and arrange payment.\n\n## Prices\n\nPrices are set in the base currency shown on each page. Amounts shown in other currencies are estimates for guidance only.` },
     { slug: "privacy", title: "Privacy Notice", draft: true, seoDescription: "How Pala Trekking collects and uses personal information.",
@@ -378,11 +378,16 @@ if (await empty("pages")) {
 
 if (await empty("faqs")) {
   await db.collection("faqs").insertMany([
-    { category: "Booking", order: 1, published: true, question: "Is my booking confirmed when I submit the form?", answer: "No. The form sends a booking request. We check the departure and contact you to confirm and arrange payment." },
-    { category: "Booking", order: 2, published: true, question: "Do I have to add an optional experience?", answer: "No. Optional experiences are extras with a fixed stated price. You can continue without any of them." },
-    { category: "Prices", order: 1, published: true, question: "Which currency will I pay in?", answer: "Prices are set in the base currency shown beside every total. Other currencies are shown as estimates to help you compare." },
-    { category: "Weather", order: 1, published: true, question: "How reliable is the weather on each itinerary?", answer: "Forecasts come from an external provider and are available about two weeks ahead. Further out we show seasonal guidance instead. Weather information never means a route is guaranteed safe or open." },
-    { category: "Departures", order: 1, published: true, question: "What does the departure board show about other travellers?", answer: "Only how many people have booked and how many spaces remain. We never show names, nationalities, photographs or contact details." },
+    { category: "Booking", order: 1, published: true, question: "Is a booking request a confirmed booking?", answer: "No. Sending a request reserves nothing and takes no payment. We check the departure and confirm with you directly; only then is your place booked." },
+    { category: "Booking", order: 2, published: true, question: "When and how do I pay?", answer: "No payment is taken online when you send a booking request. Once we confirm availability for your departure, we will send payment terms and instructions directly by email." },
+    { category: "Booking", order: 3, published: true, question: "How big are the groups?", answer: "The departure board shows booked and remaining places for every date, so you can see the group size before you request." },
+    { category: "Departures", order: 1, published: true, question: "What does \"confirmed\" and \"forming\" mean?", answer: "Confirmed means the departure will run. Forming means it runs once minimum numbers are reached; we will tell you before you commit if a forming date does not reach its minimum." },
+    { category: "Prices", order: 1, published: true, question: "Is the price I see the full price?", answer: "The price beside each trek is the trek price in its base currency. Each trek page lists exactly what is included and not included. Other currencies shown are estimates." },
+    { category: "Prices", order: 2, published: true, question: "What is not included?", answer: "International flights, Nepal visa, travel insurance, personal expenses and items listed under \"Not included\" on your trek page." },
+    { category: "Weather & safety", order: 1, published: true, question: "What happens if weather delays the trek?", answer: "Mountain weather, especially flights to Lukla, can delay an itinerary. We build in flexibility where we can; see the Cancellation Policy for how weather changes are handled." },
+    { category: "Weather & safety", order: 2, published: true, question: "Do I need travel insurance?", answer: "Yes - insurance covering high-altitude trekking and helicopter evacuation is essential for our treks, and mandatory for Everest Base Camp." },
+    { category: "Preparation", order: 1, published: true, question: "How fit do I need to be?", answer: "Each trek page states difficulty and daily walking hours honestly. Poon Hill is moderate; Everest Base Camp is strenuous and needs prior multi-day walking fitness." },
+    { category: "Preparation", order: 2, published: true, question: "What permits are included?", answer: "National park and local permits required for your route are arranged by us where listed under \"Included\" on your trek page." },
   ]);
 }
 

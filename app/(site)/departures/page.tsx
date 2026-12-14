@@ -28,7 +28,7 @@ export default function DeparturesPage({ searchParams }: PageProps<"/departures"
       <header className="page-head wrap">
         <ol className="crumbs"><li><Link href="/">Home</Link></li><li>Departures</li></ol>
         <h1 className="display display--lg">Departure board</h1>
-        <p className="lede">Upcoming Pala Trekking groups only. We show how many people are going and how many spaces remain. Names, nationalities, photos and contact details are never published.</p>
+        <p className="lede">Every scheduled departure for all four treks, in one place. Confirmed departures are guaranteed to run at the group size shown; forming departures run once minimum numbers are reached. The board shows how many places are booked and how many remain - it never shows who is booked. See a date that suits you? Request it on the trek page - no payment is taken at request stage.</p>
       </header>
       <section className="wrap" style={{ paddingBottom: "var(--sc-section)" }}>
         <Suspense fallback={<BoardSkeleton />}>

@@ -14,9 +14,9 @@ const TREKS: Item[] = [
   { href: "/treks", label: "All treks", note: "Filter by region, days and grade" },
   { href: "/gateways/kathmandu", label: "From Kathmandu", note: "Everest, Langtang" },
   { href: "/gateways/pokhara", label: "From Pokhara", note: "Annapurna region" },
-  { href: "/compare", label: "Compare", note: "Up to three side by side" },
 ];
 const LINKS: Item[] = [
+  { href: "/compare", label: "Compare" },
   { href: "/departures", label: "Departures" },
   { href: "/experiences", label: "Experiences" },
   { href: "/guides", label: "Guides" },
@@ -125,11 +125,24 @@ function HeaderInner({ pathname }: { pathname: string }) {
           );
         })}
         <ul className="nav-links">
-          {LINKS.map((n) => (
-            <li key={n.href}>
-              <Link href={n.href} className="nav-link" aria-current={pathname === n.href || pathname.startsWith(n.href + "/") ? "page" : undefined}>{n.label}</Link>
-            </li>
-          ))}
+          {LINKS.map((n) => {
+            const isCompare = n.href === "/compare";
+            const href = isCompare && compareList.length ? `/compare?treks=${compareList.join(",")}` : n.href;
+            return (
+              <li key={n.href}>
+                <Link
+                  href={href}
+                  className="nav-link"
+                  aria-current={pathname === n.href || pathname.startsWith(n.href + "/") ? "page" : undefined}
+                >
+                  {n.label}
+                  {isCompare && compareList.length > 0 && (
+                    <span className="nav-count" aria-label={`, ${compareList.length} selected`}>{compareList.length}</span>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
       <div className="header-tools">

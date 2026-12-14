@@ -215,7 +215,7 @@ export function BookingForm({ trek, departures, experiences, countries, initialD
           <label className="check"><input type="checkbox" name="cancellation" required /> <span>I accept the <Link href="/cancellation-policy" target="_blank">cancellation policy</Link>.</span></label>{errEl("cancellation")}
           <label className="check"><input type="checkbox" name="privacy" required /> <span>I agree that my details are used to handle this request, as described in the <Link href="/privacy" target="_blank">privacy notice</Link>.</span></label>{errEl("privacy")}
           <label className="check"><input type="checkbox" name="fitness" required /> <span>I understand the fitness and altitude requirements and will hold suitable travel insurance.</span></label>{errEl("fitness")}
-          <p className="notice-box" style={{ margin: 0 }}>This sends a booking request. It is not yet a confirmed booking and no payment is taken now. We will check availability and contact you to confirm and arrange payment in {base}.</p>
+          <p className="notice-box" style={{ margin: 0 }}>This sends a booking request. It is not yet a confirmed booking and no payment is taken now. We will check availability and contact you to confirm and arrange payment in {base}. By sending this request you agree to our <Link href="/terms" target="_blank">Terms of Booking</Link> and <Link href="/privacy" target="_blank">Privacy Notice</Link>.</p>
           <button className="btn" type="submit" disabled={pending} style={{ justifySelf: "start" }}>{pending ? "Sending…" : "Send booking request"}</button>
         </fieldset>
       </div>

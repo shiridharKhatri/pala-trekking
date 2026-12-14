@@ -13,11 +13,14 @@ export default async function ContactPage() {
     <>
       <header className="page-head wrap">
         <ol className="crumbs"><li><Link href="/">Home</Link></li><li>Contact</li></ol>
-        <h1 className="display display--lg">Contact us</h1>
-        <p className="lede">Questions about a trek, a date or a group? Send a message.</p>
+        <h1 className="display display--lg">Contact</h1>
+        <p className="lede">Tell us which trek and which dates you are considering, and ask anything the trek pages did not answer. We reply to enquiries personally - there is no call centre.</p>
       </header>
       <section className="wrap detail-grid" style={{ paddingBottom: "var(--sc-section)" }}>
-        <InquiryForm countries={countryOptions()} />
+        <div style={{ display: "grid", gap: "var(--sc-4)" }}>
+          <p className="prose" style={{ margin: 0 }}>Name, email, trek, departure date and your message are enough to start.</p>
+          <InquiryForm countries={countryOptions()} />
+        </div>
         <aside className="book-panel">
           {hasDetails ? (
             <dl className="facts" style={{ gridTemplateColumns: "1fr" }}>

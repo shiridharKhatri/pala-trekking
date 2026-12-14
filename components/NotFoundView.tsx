@@ -32,17 +32,18 @@ export async function NotFoundView({ standalone = false }: { standalone?: boolea
         <div className="nf__scrim" />
         <div className="nf__copy wrap">
           <p className="nf__code"><span>404</span> Off route</p>
-          <h1 id="nf-title" className="display display--xl">This trail doesn&apos;t go anywhere</h1>
-          <p className="lede">The page may have moved, or the trek is no longer offered. Search the treks, or pick a way back below.</p>
+          <h1 id="nf-title" className="display display--xl">This page does not exist</h1>
+          <p className="lede">The trail may have moved - head back to Home, Treks, Departures or Contact.</p>
           <form className="nf__search" method="get" action="/treks" role="search">
             <label htmlFor="nf-q" className="vh">Search treks</label>
             <input id="nf-q" className="input" type="search" name="q" placeholder="Search treks or places, e.g. Annapurna" />
             <button className="btn" type="submit">Search</button>
           </form>
           <div className="nf__actions">
-            <Link className="btn btn--ghost" href="/treks">All treks</Link>
-            <Link className="btn btn--ghost" href="/departures">Departure board</Link>
             <Link className="btn btn--ghost" href="/">Home</Link>
+            <Link className="btn btn--ghost" href="/treks">Treks</Link>
+            <Link className="btn btn--ghost" href="/departures">Departures</Link>
+            <Link className="btn btn--ghost" href="/contact">Contact</Link>
           </div>
         </div>
       </section>

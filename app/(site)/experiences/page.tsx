@@ -18,7 +18,7 @@ export default async function ExperiencesPage() {
       <header className="page-head wrap">
         <ol className="crumbs"><li><Link href="/">Home</Link></li><li>Experiences</li></ol>
         <h1 className="display display--lg">Optional experiences</h1>
-        <p className="lede">Places off your trekking route, for a night or two before or after the trail. Each one adds a fixed price, and none is required.</p>
+        <p className="lede">Two ways to extend your trip, added to a trek booking at a fixed price, with exactly what is included shown before you add them. Neither is required - your trek is complete without them.</p>
       </header>
       <section className="wrap" style={{ paddingBottom: "var(--sc-section)" }}>
         {experiences.length === 0 && <p className="empty">No optional experiences are published yet.</p>}

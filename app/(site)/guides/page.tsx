@@ -17,7 +17,7 @@ export default function GuidesPage() {
       <header className="page-head wrap">
         <ol className="crumbs"><li><Link href="/">Home</Link></li><li>Guides</li></ol>
         <h1 className="display display--lg">Our guides</h1>
-        <p className="lede">The people who walk with you. Every profile is published with that guide&apos;s consent.</p>
+        <p className="lede">You trek with the people on this page - licensed, first-aid trained local guides who walk these trails season after season. We publish each guide&apos;s photo, languages, experience and home region here.</p>
       </header>
       <section className="wrap" style={{ paddingBottom: "var(--sc-section)" }}>
         <Suspense fallback={<TableSkeleton rows={4} cols={2} label="Loading guides" />}>

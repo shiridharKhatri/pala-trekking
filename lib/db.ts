@@ -5,24 +5,42 @@ const uri = process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017";
 const dbName = process.env.MONGODB_DB ?? "palatrek";
 
 declare global {
-  var __palatrekMongo: Promise<MongoClient> | undefined;
+  var __palatrekClient: MongoClient | undefined;
 }
 
-function client(): Promise<MongoClient> {
-  if (!globalThis.__palatrekMongo) {
-    globalThis.__palatrekMongo = new MongoClient(uri, {
-      serverSelectionTimeoutMS: 5000,
-      maxPoolSize: 10,
-    }).connect();
-    globalThis.__palatrekMongo.catch(() => {
-      globalThis.__palatrekMongo = undefined;
-    });
+function isTopologyClosed(c: MongoClient): boolean {
+  const topo = (c as unknown as { topology?: { isDestroyed?: () => boolean; s?: { state?: string } } }).topology;
+  if (!topo) return false;
+  if (typeof topo.isDestroyed === "function" && topo.isDestroyed()) return true;
+  if (topo.s?.state === "closed" || topo.s?.state === "closing") return true;
+  return false;
+}
+
+function client(): MongoClient {
+  const existing = globalThis.__palatrekClient;
+  if (existing && !isTopologyClosed(existing)) {
+    return existing;
   }
-  return globalThis.__palatrekMongo;
+
+  const c = new MongoClient(uri, {
+    serverSelectionTimeoutMS: 5000,
+    maxPoolSize: 10,
+  });
+
+  const reset = () => {
+    if (globalThis.__palatrekClient === c) {
+      globalThis.__palatrekClient = undefined;
+    }
+  };
+  c.once("close", reset);
+  c.once("topologyClosed", reset);
+
+  globalThis.__palatrekClient = c;
+  return c;
 }
 
 export async function db(): Promise<Db> {
-  return (await client()).db(dbName);
+  return client().db(dbName);
 }
 
 export const C = {
