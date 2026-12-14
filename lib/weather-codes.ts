@@ -1,6 +1,6 @@
 // Shared (server + client) weather helpers.
 
-// WMO weather interpretation codes, as used by Open-Meteo.
+// WMO weather interpretation codes (mapped from MET Norway symbol codes).
 export function describe(code: number): { label: string; icon: WeatherIcon } {
   if (code === 0) return { label: "Clear", icon: "clear" };
   if (code === 1) return { label: "Mainly clear", icon: "clear" };

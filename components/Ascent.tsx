@@ -121,7 +121,7 @@ export function Ascent({ itinerary, stayPoints, weather, weatherDisabled, depart
 
   return (
     <div className="ascent">
-      <div className="ascent__chart">
+      <div className="ascent__chart" data-wx={curWx?.kind} data-temp={curWx?.tempBand}>
         {/* 3D profile: an extruded ribbon with slope-shaded faces and pins
             rising from the ground plane. Pointer movement tilts it. */}
         <div
@@ -316,16 +316,34 @@ function oxygenPct(m: number): number {
   return 100 * Math.pow(Math.max(0, 1 - 2.25577e-5 * m), 5.25588);
 }
 
-/** Icon for the active day's stop in the chosen weather mode, or null when there is nothing honest to show. */
+type TempBand = "freezing" | "cold" | "mild" | "warm";
+
+function tempBand(temp: number | null, feels: number | null): TempBand {
+  const t = temp ?? feels;
+  if (t == null) return "mild";
+  if (t <= 0 || (feels != null && feels <= -3)) return "freezing";
+  if (t <= 5) return "cold";
+  if (t >= 18) return "warm";
+  return "mild";
+}
+
+/** Icon + thermal band for the active day's stop in the chosen weather mode, or null when there is nothing honest to show. */
 function stopIcon(day: ItineraryDay, spById: Map<string, StayPoint>, weather: Props["weather"], disabled: string[], mode: Mode) {
   const sp = day.stayPointId ? spById.get(day.stayPointId) : undefined;
   if (!sp || disabled.includes(sp.id) || !sp.weatherEnabled) return null;
   const pw = weather?.points[sp.id];
   if (!pw) return null;
-  const code = mode.kind === "now" ? pw.current?.code : pw.daily.find((f) => f.date === addDays(mode.start, day.day - 1))?.code;
-  if (code == null) return null;
-  const d = describe(code);
-  return { kind: d.icon, label: `${sp.name}: ${d.label}` };
+  if (mode.kind === "now") {
+    const c = pw.current;
+    if (!c) return null;
+    const d = describe(c.code);
+    return { kind: d.icon, label: `${sp.name}: ${d.label}`, tempBand: tempBand(c.temp, c.feels) };
+  }
+  const f = pw.daily.find((x) => x.date === addDays(mode.start, day.day - 1));
+  if (!f) return null;
+  const d = describe(f.code);
+  const midTemp = f.tMin != null && f.tMax != null ? (f.tMin + f.tMax) / 2 : (f.tMin ?? f.tMax);
+  return { kind: d.icon, label: `${sp.name}: ${d.label}`, tempBand: tempBand(midTemp, f.feelsMin) };
 }
 
 const fmt = (n: number | null) => (n == null ? "?" : Math.round(n));
@@ -365,9 +383,12 @@ function StopWeather({ sp, dayOffset, weather, disabled, mode, forecastDates, lo
     const c = weather.current;
     if (!c) return fallback("No current reading.");
     const d = describe(c.code);
+    const tb = tempBand(c.temp, c.feels);
+    const windy = (c.wind != null && c.wind >= 22) || (c.gust != null && c.gust >= 35);
     const sun = weather.daily[0]?.sunrise ? `Sun ${weather.daily[0].sunrise.slice(11)}–${weather.daily[0].sunset?.slice(11) ?? ""}` : null;
     return (
-      <div className="wx">
+      <div className="wx" data-wx={d.icon} data-temp={tb} data-windy={windy || undefined}>
+        <span className="wx__fx" aria-hidden="true" />
         <div className="wx__row">
         <WeatherIcon kind={d.icon} label={d.label} />
         <div className="wx__main">
@@ -389,8 +410,12 @@ function StopWeather({ sp, dayOffset, weather, disabled, mode, forecastDates, lo
     return fallback(`No forecast for ${date(target)} yet${availableFrom && target > last ? `; expected from ${date(availableFrom)}` : ""}.`);
   }
   const d = describe(f.code);
+  const midTemp = f.tMin != null && f.tMax != null ? (f.tMin + f.tMax) / 2 : (f.tMin ?? f.tMax);
+  const tb = tempBand(midTemp, f.feelsMin);
+  const windy = (f.windMax != null && f.windMax >= 22) || (f.gustMax != null && f.gustMax >= 35);
   return (
-    <div className="wx">
+    <div className="wx" data-wx={d.icon} data-temp={tb} data-windy={windy || undefined}>
+      <span className="wx__fx" aria-hidden="true" />
       <div className="wx__row">
       <WeatherIcon kind={d.icon} label={d.label} />
       <div className="wx__main">

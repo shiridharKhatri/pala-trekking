@@ -5,7 +5,7 @@ import type { SiteSettings } from "./types";
 export const DEFAULT_SETTINGS: SiteSettings = {
   currency: { base: "USD", enabled: ["USD"], rates: {}, ratesUpdatedAt: null, mode: "manual" },
   previewNotice: false,
-  weatherAttribution: "Weather data by Open-Meteo.com (CC BY 4.0)",
+  weatherAttribution: "Weather data by MET Norway (CC BY 4.0)",
   company: { name: "Pala Trekking", tagline: "", email: "", phone: "", whatsapp: "", address: "", registration: "" },
   home: {
     heroTitle: "Nepal's great trails, planned honestly",

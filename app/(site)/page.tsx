@@ -26,39 +26,45 @@ export default async function Home() {
 
   return (
     <ScrollStage>
-      {/* ---- 1. Hero: layered planes, headline between the peak and the cairns ---- */}
-      <section className="hero" data-rail-hide data-sc-act="pin" data-sc-span="2.4" aria-labelledby="hero-title">
+      {/* ---- 1. Hero: 3-layer depth parallax — headline sinks behind the Himalayan peaks as the trail rises ---- */}
+      <section className="hero" data-rail-hide data-sc-act="pin" data-sc-span="1.9" aria-labelledby="hero-title">
         <div className="hero__stage" data-sc-stage>
-          <div className="hero__plane hero__far" data-sc-parallax="-0.4">
+          <div className="hero__plane hero__sky" data-sc-parallax="-0.15">
             <picture>
-              <source media="(max-width: 700px)" srcSet="/media/hero/hero-far-m.webp" />
-              <img src="/media/hero/hero-far.webp" alt="" width={2400} height={1600} fetchPriority="high" decoding="async" />
+              <source media="(max-width: 700px)" srcSet="/media/hero/hero-sky-m.webp" />
+              <img src="/media/hero/hero-sky.webp" alt="" width={2400} height={1350} fetchPriority="high" decoding="async" />
             </picture>
           </div>
           <div className="hero__titlescrim" aria-hidden="true" />
-          <div className="hero__title">
-            <h1 id="hero-title" className="display display--xl" data-sc-cue="0 0.62 0 0.3">{home.heroTitle}</h1>
+          <div className="hero__title" data-sc-parallax="1.8">
+            <h1 id="hero-title" className="display display--xl" data-sc-cue="0 0.72 0 0.25">{home.heroTitle}</h1>
           </div>
-          <div className="hero__plane hero__near" data-sc-parallax="-1.8">
+          <div className="hero__plane hero__mountains" data-sc-parallax="-0.85">
             <picture>
-              <source media="(max-width: 700px)" srcSet="/media/hero/hero-near-v7-m.webp" />
+              <source media="(max-width: 700px)" srcSet="/media/hero/hero-mountains-m.webp" />
+              <img src="/media/hero/hero-mountains.webp" alt="" width={2400} height={1350} fetchPriority="high" decoding="async" />
+            </picture>
+          </div>
+          <div className="hero__plane hero__near" data-sc-parallax="-2.85">
+            <picture>
+              <source media="(max-width: 700px)" srcSet="/media/hero/hero-near-m.webp" />
               <img
-                src="/media/hero/hero-near-v7.webp"
-                alt="Ama Dablam above stone memorial cairns and prayer flags on the trail in the Khumbu"
-                width={2400} height={2000} fetchPriority="high" decoding="async"
+                src="/media/hero/hero-near.webp"
+                alt="Stone trekking trail with cairns and prayer flags leading toward Machhapuchhre and the Annapurna Himalaya at sunrise"
+                width={2400} height={1823} fetchPriority="high" decoding="async"
               />
             </picture>
           </div>
           <div className="hero__haze" />
           <div className="hero__scrim" />
-          <div className="hero__copy" data-sc-cue="0 0.5 0 0.25">
+          <div className="hero__copy" data-sc-cue="0 0.48 0 0.25">
             <p className="lede">{home.heroSubtitle}</p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
               <Link href="/treks" className="btn">Find a trek</Link>
               <Link href="/departures" className="btn btn--ghost" style={{ color: "#f4f5f0", borderColor: "rgba(255,255,255,0.4)" }}>See the departure board</Link>
             </div>
           </div>
-          <p className="hero__second" data-sc-cue="0.55 1 0.2 0.1">{home.heroSecondLine}</p>
+          <p className="hero__second" data-sc-cue="0.52 1 0.2 0.1">{home.heroSecondLine}</p>
         </div>
       </section>
 

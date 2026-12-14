@@ -62,6 +62,7 @@ await db.collection("settings").updateOne(
   {
     $set: {
       home: homeCopy,
+      weatherAttribution: "Weather data by MET Norway (CC BY 4.0)",
       previewNotice: false,
       updatedAt: now,
     },
