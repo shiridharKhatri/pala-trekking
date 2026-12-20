@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import { shareImage } from "@/lib/share-image";
 import Link from "next/link";
 import { getPostBySlug, getPublishedGuides, getPublishedPosts, getPublishedTreks, getRegions } from "@/lib/data/public";
 import { RichText } from "@/components/RichText";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     title: p.title,
     description: p.seoDescription || p.excerpt,
     alternates: { canonical: `/blog/${p.slug}` },
-    openGraph: { type: "article", title: p.title, description: p.seoDescription || p.excerpt, publishedTime: p.publishedAt ?? undefined, images: p.cover ? [{ url: p.cover.src, alt: p.cover.alt }] : [] },
+    openGraph: { type: "article", title: p.title, description: p.seoDescription || p.excerpt, publishedTime: p.publishedAt ?? undefined, images: p.cover ? [{ url: shareImage(p.cover.src), alt: p.cover.alt }] : [] },
   };
 }
 

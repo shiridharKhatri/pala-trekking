@@ -3,10 +3,10 @@ import type { SiteSettings } from "@/lib/types";
 import { cacheLife } from "next/cache";
 import { Mark } from "./SiteHeader";
 
-/** Current year, cached for a day so the footer can stay prerendered. */
+/** Current year, cached so the footer can stay prerendered. */
 async function CopyrightYear() {
   "use cache";
-  cacheLife("days");
+  cacheLife("catalogue");
   return <>{new Date().getFullYear()}</>;
 }
 

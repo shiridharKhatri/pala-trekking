@@ -31,7 +31,9 @@ export default async function Home() {
         <div className="hero__stage" data-sc-stage>
           <div className="hero__plane hero__sky" data-sc-parallax="-0.15">
             <picture>
-              <source media="(max-width: 700px)" srcSet="/media/hero/hero-sky-m.webp" />
+              <source media="(max-width: 700px)" type="image/avif" srcSet="/media/hero/hero-sky-m.avif" />
+              <source type="image/webp" media="(max-width: 700px)" srcSet="/media/hero/hero-sky-m.webp" />
+              <source type="image/avif" srcSet="/media/hero/hero-sky.avif" />
               <img src="/media/hero/hero-sky.webp" alt="" width={2400} height={1350} fetchPriority="high" decoding="async" />
             </picture>
           </div>
@@ -41,13 +43,17 @@ export default async function Home() {
           </div>
           <div className="hero__plane hero__mountains" data-sc-parallax="-0.85">
             <picture>
-              <source media="(max-width: 700px)" srcSet="/media/hero/hero-mountains-m.webp" />
+              <source media="(max-width: 700px)" type="image/avif" srcSet="/media/hero/hero-mountains-m.avif" />
+              <source type="image/webp" media="(max-width: 700px)" srcSet="/media/hero/hero-mountains-m.webp" />
+              <source type="image/avif" srcSet="/media/hero/hero-mountains.avif" />
               <img src="/media/hero/hero-mountains.webp" alt="" width={2400} height={1350} fetchPriority="high" decoding="async" />
             </picture>
           </div>
           <div className="hero__plane hero__near" data-sc-parallax="-2.85">
             <picture>
-              <source media="(max-width: 700px)" srcSet="/media/hero/hero-near-m.webp" />
+              <source media="(max-width: 700px)" type="image/avif" srcSet="/media/hero/hero-near-m.avif" />
+              <source type="image/webp" media="(max-width: 700px)" srcSet="/media/hero/hero-near-m.webp" />
+              <source type="image/avif" srcSet="/media/hero/hero-near.avif" />
               <img
                 src="/media/hero/hero-near.webp"
                 alt="Stone trekking trail with cairns and prayer flags leading toward Machhapuchhre and the Annapurna Himalaya at sunrise"

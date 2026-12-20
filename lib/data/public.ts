@@ -24,7 +24,7 @@ const CARD_FIELDS = {
 
 export async function getSettings(): Promise<SiteSettings> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.settings);
   const d = await (await db()).collection(C.settings).findOne({ _id: "site" as never });
   const s = d ? plain<Partial<SiteSettings>>(d) : {};
@@ -39,7 +39,7 @@ export async function getSettings(): Promise<SiteSettings> {
 
 export async function getGateways(): Promise<Gateway[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.catalogue);
   const rows = await (await db()).collection(C.gateways).find().sort({ order: 1 }).toArray();
   return plain<Gateway[]>(rows);
@@ -47,7 +47,7 @@ export async function getGateways(): Promise<Gateway[]> {
 
 export async function getRegions(): Promise<Region[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.catalogue);
   const rows = await (await db()).collection(C.regions).find({ status: "published" }).sort({ order: 1 }).toArray();
   return plain<Region[]>(rows);
@@ -55,7 +55,7 @@ export async function getRegions(): Promise<Region[]> {
 
 export async function getPublishedTreks(): Promise<TrekCard[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.catalogue);
   const rows = await (await db()).collection(C.treks)
     .find({ status: "published" }, { projection: CARD_FIELDS })
@@ -66,7 +66,7 @@ export async function getPublishedTreks(): Promise<TrekCard[]> {
 
 export async function getPublishedSlugs(): Promise<string[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.catalogue);
   const rows = await (await db()).collection(C.treks).find({ status: "published" }, { projection: { slug: 1 } }).toArray();
   return rows.map((r) => String(r.slug));
@@ -74,7 +74,7 @@ export async function getPublishedSlugs(): Promise<string[]> {
 
 export async function getTrekBySlug(slug: string): Promise<Trek | null> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.catalogue);
   const d = await (await db()).collection(C.treks).findOne({ slug, status: "published" });
   return d ? plain<Trek>(d) : null;
@@ -82,7 +82,7 @@ export async function getTrekBySlug(slug: string): Promise<Trek | null> {
 
 export async function getTreksBySlugs(slugs: string[]): Promise<Trek[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.catalogue);
   const rows = await (await db()).collection(C.treks).find({ slug: { $in: slugs.slice(0, 3) }, status: "published" }).toArray();
   const list = plain<Trek[]>(rows);
@@ -91,7 +91,7 @@ export async function getTreksBySlugs(slugs: string[]): Promise<Trek[]> {
 
 export async function getStayPoints(ids: string[]): Promise<StayPoint[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.catalogue);
   const oids = ids.map(oid).filter(Boolean);
   if (!oids.length) return [];
@@ -101,7 +101,7 @@ export async function getStayPoints(ids: string[]): Promise<StayPoint[]> {
 
 export async function getPublishedExperiences(): Promise<Experience[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.catalogue);
   const rows = await (await db()).collection(C.experiences).find({ status: "published" }).sort({ price: 1 }).toArray();
   return plain<Experience[]>(rows);
@@ -120,7 +120,7 @@ export async function getExperienceBySlug(slug: string): Promise<Experience | nu
 /** Public departures: anonymous counts only, never customer data (FR 10). */
 export async function getPublicDepartures(): Promise<PublicDeparture[]> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("live");
   cacheTag(TAGS.departures);
   // Evaluated inside the cache scope: 'today' is at most one cache lifetime stale.
   const todayIso = new Date().toISOString().slice(0, 10);
@@ -155,7 +155,7 @@ export async function getPublicDepartures(): Promise<PublicDeparture[]> {
 
 export async function getActiveAdvisories(): Promise<Advisory[]> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("live");
   cacheTag(TAGS.advisories);
   const rows = await (await db()).collection(C.advisories).find({ active: true }).sort({ updatedAt: -1 }).toArray();
   return plain<Advisory[]>(rows);
@@ -163,7 +163,7 @@ export async function getActiveAdvisories(): Promise<Advisory[]> {
 
 export async function getPage(slug: string): Promise<ContentPage | null> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.content);
   const d = await (await db()).collection(C.pages).findOne({ slug });
   return d ? plain<ContentPage>(d) : null;
@@ -171,7 +171,7 @@ export async function getPage(slug: string): Promise<ContentPage | null> {
 
 export async function getFaqs(): Promise<Faq[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.content);
   const rows = await (await db()).collection(C.faqs).find({ published: true }).sort({ category: 1, order: 1 }).toArray();
   return plain<Faq[]>(rows);
@@ -182,7 +182,7 @@ export async function getFaqs(): Promise<Faq[]> {
 /** Guide profiles: published AND consent recorded, checked again here. */
 export async function getPublishedGuides(): Promise<Guide[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.guides);
   const rows = await (await db()).collection(C.guides).find({ status: "published", consent: true }).sort({ name: 1 }).toArray();
   return plain<Guide[]>(rows);
@@ -199,7 +199,7 @@ export async function getGuidesForTrek(trekId: string): Promise<Guide[]> {
 // -------------------------------------------------------------- blog ----
 export async function getPublishedPosts(): Promise<Post[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue");
   cacheTag(TAGS.posts);
   const rows = await (await db()).collection(C.posts).find({ status: "published" }).sort({ publishedAt: -1, title: 1 }).toArray();
   return plain<Post[]>(rows);

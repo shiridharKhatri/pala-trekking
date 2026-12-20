@@ -18,6 +18,7 @@ import { ChargeNote, Price } from "@/components/CurrencyProvider";
 import { CompareToggle } from "@/components/Compare";
 import { difficultyLabel, feet, gatewayLabel } from "@/lib/format";
 import { bookable } from "@/lib/departures";
+import { shareImage } from "@/lib/share-image";
 import { HeroSkeleton } from "@/components/Skeletons";
 import { TrekMap } from "@/components/TrekMap";
 import { CountUp } from "@/components/CountUp";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/treks/[slug]">): 
     title: t.seoTitle || t.name,
     description: t.seoDescription || t.summary,
     alternates: { canonical: `/treks/${t.slug}` },
-    openGraph: { title: t.seoTitle || t.name, description: t.seoDescription || t.summary, images: t.heroImage ? [{ url: t.heroImage.src, alt: t.heroImage.alt }] : [] },
+    openGraph: { title: t.seoTitle || t.name, description: t.seoDescription || t.summary, images: t.heroImage ? [{ url: shareImage(t.heroImage.src), alt: t.heroImage.alt }] : [] },
   };
 }
 

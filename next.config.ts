@@ -40,9 +40,18 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Pages keep refreshing in the background as often as before ("revalidate"),
+  // but a quiet spell no longer makes the next visitor wait for a full rebuild
+  // ("expire"). Admin edits and bookings still show at once through updateTag().
+  cacheLife: {
+    catalogue: { stale: 300, revalidate: 3600, expire: 30 * 86400 },
+    live: { stale: 300, revalidate: 60, expire: 86400 },
+  },
   images: {
+    // Resized photos are kept for 31 days. Replacing a photo? Use a new file name.
+    minimumCacheTTL: 31 * 86400,
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [480, 768, 1080, 1440, 1920, 2400],
+    deviceSizes: [480, 768, 1080, 1200, 1440, 1920, 2400],
     qualities: [60, 72, 80],
     // Uploaded admin media is served from /uploads (local disk in development).
     localPatterns: [{ pathname: "/media/**" }, { pathname: "/uploads/**" }],
@@ -54,8 +63,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      // Uploaded files are never executable content.
-      { source: "/uploads/:path*", headers: [{ key: "Content-Security-Policy", value: "default-src 'none'; img-src 'self'; sandbox" }] },
+      // Site artwork: instant on repeat visits, refreshed in the background.
+      { source: "/media/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }] },
+      // Map worker: requested with ?v=<maplibre version>, so it can be kept for good.
+      { source: "/vendor/maplibre/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // Uploaded files are never executable content. Their names are random, so a file never changes.
+      { source: "/uploads/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }, { key: "Content-Security-Policy", value: "default-src 'none'; img-src 'self'; sandbox" }] },
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
     ];
   },

@@ -12,6 +12,7 @@ import { MongoClient } from "mongodb";
 
 type Kind = "treks" | "gateways" | "experiences" | "guides" | "blog";
 const TTL_MS = 30_000; // normal refresh
+const MAX_STALE_MS = 10 * 60_000; // a known slug may be answered from an index this old while it refreshes
 const MISS_REFRESH_MS = 5_000; // at most one forced refresh per 5 s on unknown slugs
 const FAIL_BACKOFF_MS = 30_000; // after a database failure, stop checking for 30 s
 let failedAt = 0;
@@ -63,7 +64,16 @@ export async function slugExists(kind: Kind, slug: string): Promise<boolean | nu
   const s = state[kind];
   if (Date.now() - failedAt < FAIL_BACKOFF_MS) return null;
   try {
-    if (Date.now() - s.at > TTL_MS) await refresh(kind);
+    const age = Date.now() - s.at;
+    if (age > TTL_MS) {
+      const loading = refresh(kind);
+      // Known page: answer now and refresh behind it, so no visitor waits on the database.
+      if (age < MAX_STALE_MS && s.slugs.has(slug)) {
+        loading.catch(() => { failedAt = Date.now(); });
+        return true;
+      }
+      await loading;
+    }
     if (s.slugs.has(slug)) return true;
     // Unknown: maybe published seconds ago. Refresh once, rate limited.
     if (Date.now() - s.forcedAt > MISS_REFRESH_MS) {

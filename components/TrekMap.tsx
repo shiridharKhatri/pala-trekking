@@ -1,6 +1,5 @@
 "use client";
 
-import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import type { Map as MlMap, Marker, LngLatBoundsLike, GeoJSONSource } from "maplibre-gl";
@@ -97,25 +96,29 @@ export function TrekMap({ itinerary, stayPoints, trekName, departures = [], trac
     if (!box || !usable) return;
     let cancelled = false;
     let map: MlMap | null = null;
+    const markers = markersRef.current;
     // Failure is final: tear the map down and keep the sketch, even if the
     // style finishes loading later.
     const fail = () => {
       if (cancelled) return;
       cancelled = true;
+      markers.forEach(({ marker }) => marker.remove());
+      markers.clear();
+      setPins([]);
+      setTour(null);
       try { map?.remove(); } catch { }
       map = null;
       mapRef.current = null;
       setState("failed");
     };
-    const markers = markersRef.current;
-
     const start = async () => {
       if (!hasWebGL()) { fail(); return; }
       setState("loading");
       try {
-        const ml = await import("maplibre-gl");
+        // Library and stylesheet load together, only when the map is needed.
+        const [ml] = await Promise.all([import("maplibre-gl"), import("maplibre-gl/dist/maplibre-gl.css")]);
         if (cancelled) return;
-        ml.setWorkerUrl("/vendor/maplibre/maplibre-gl-worker.mjs");
+        ml.setWorkerUrl(`/vendor/maplibre/maplibre-gl-worker.mjs?v=${ml.getVersion()}`);
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const pts = route.shown.map((v) => [v.sp.lon, v.sp.lat] as [number, number]);
         const all = legs.flatMap((l) => l.coords).concat(pts);
@@ -138,14 +141,15 @@ export function TrekMap({ itinerary, stayPoints, trekName, departures = [], trac
         map.addControl(new ml.NavigationControl({ visualizePitch: true }), "top-right");
         map.addControl(new ml.FullscreenControl({ container: box }), "top-right");
 
-        // No style after 15 s (tiles blocked, offline): show the sketch instead.
-        let loaded = false;
-        const failTimer = setTimeout(() => { if (!loaded) fail(); }, 15000);
+        // No basemap tile after 15 s (blocked, offline): show the sketch instead.
+        let gotTile = false;
+        const failTimer = setTimeout(() => { if (!gotTile) fail(); }, 15000);
 
-        map.on("load", () => {
+        // "style.load", not "load": the route, stops and controls appear at once
+        // and the terrain fills in behind them. "load" waits for every elevation
+        // tile, which can take over ten seconds on a slow connection.
+        map.once("style.load", () => {
           if (cancelled || !map) return;
-          loaded = true;
-          clearTimeout(failTimer);
           const m = map;
           // Transfer legs to the gateway city: dashed, leaving the frame.
           const transfer = [
@@ -222,8 +226,7 @@ export function TrekMap({ itinerary, stayPoints, trekName, departures = [], trac
         // Basemap health: once one basemap tile arrives, later tile errors are
         // tolerable. A basemap error before any tile (hosts blocked, offline)
         // means the map would stay empty, so fall back to the sketch.
-        let gotTile = false;
-        map.on("data", (e) => { if ((e as { sourceId?: string; tile?: unknown }).sourceId === "omt" && (e as { tile?: unknown }).tile) gotTile = true; });
+        map.on("sourcedata", (e) => { if (!gotTile && e.sourceId === "omt" && (e as { tile?: { state?: string } }).tile?.state === "loaded") { gotTile = true; clearTimeout(failTimer); } });
         map.on("error", (e) => {
           const src = (e as { sourceId?: string }).sourceId;
           if (!gotTile && (src === "omt" || !src)) { clearTimeout(failTimer); fail(); }

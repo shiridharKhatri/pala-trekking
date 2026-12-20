@@ -217,7 +217,7 @@ All public read operations in `lib/data/public.ts` leverage Next.js 16 `"use cac
 ```ts
 export async function getSettings(): Promise<SiteSettings> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("catalogue"); // defined in next.config.ts
   cacheTag(TAGS.settings);
   // ...
 }

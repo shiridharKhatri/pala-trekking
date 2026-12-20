@@ -25,8 +25,8 @@
   --warn: #e0a640;
   --bad: #e4583e;
 
-  --sc-font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
-  --sc-font-text: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --sc-font-display: var(--font-archivo-vi), var(--font-archivo-ext), var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --sc-font-text: var(--font-archivo-vi), var(--font-archivo-ext), var(--font-archivo), "Archivo", system-ui, sans-serif;
   --sc-font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
 
   --sc-r-sm: 3px;
