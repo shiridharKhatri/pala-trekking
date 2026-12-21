@@ -80,4 +80,4 @@ design trade-offs and deployment requirements, listed below.
 - **Account lockout can be triggered by others:** eight wrong passwords lock that email for 15 minutes. This is the deliberate trade-off against brute force.
 - **Departure capacity race:** two simultaneous booking requests can exceed capacity by a few seats. Bookings are requests reviewed by an admin before confirmation.
 - **Booking references** (`PT-` plus 8 hex characters) expose only non-personal summary data.
-- **Production:** MongoDB with authentication and TLS in `MONGODB_URI`; HTTPS; object storage for uploads; a fresh `SEED_ADMIN_PASSWORD`; backups. `.env.local` must never be committed (it is git-ignored).
+- **Production:** MongoDB with authentication and TLS in `MONGODB_URI`; HTTPS; object storage for uploads; admin created with `npm run admin:create` (temporary password, changed on first sign-in); backups. `.env.local` must never be committed (it is git-ignored).

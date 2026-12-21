@@ -87,8 +87,9 @@ Pala Trekking is an editorial-grade web platform engineered specifically for hig
 
 3. **Seed the database**:
    ```bash
-   npm run seed          # Seeds core catalogue, itineraries, and initial admin account
+   npm run seed          # Seeds core catalogue and itineraries
    npm run seed:content  # Seeds sample guide profiles and expedition blog posts
+   npm run admin:create -- --email you@example.com   # Creates an admin, prints a one-time temporary password
    ```
 
 4. **Start the development server**:
@@ -106,8 +107,6 @@ Pala Trekking is an editorial-grade web platform engineered specifically for hig
 | `MONGODB_URI` | **Yes** | `mongodb://127.0.0.1:27017` | MongoDB connection URI (e.g. `mongodb+srv://...`) |
 | `MONGODB_DB` | **Yes** | `palatrek` | Target MongoDB database name |
 | `SITE_URL` | Optional | `http://localhost:3000` | Canonical public URL (auto-resolves on Vercel) |
-| `SEED_ADMIN_EMAIL` | **Yes** (seed) | `admin@palatrek.test` | Initial admin account email for `npm run seed` |
-| `SEED_ADMIN_PASSWORD` | **Yes** (seed) | — | Initial admin password (must change on first sign-in) |
 | `OPEN_METEO_API_KEY` | Optional | — | Commercial API key for Open-Meteo (optional in development) |
 
 ---
@@ -131,7 +130,8 @@ The platform runs on MongoDB collections:
 - `users` & `sessions`: Admin credentials, scrypt password hashes, and hashed session tokens.
 
 ### Seeding Commands:
-- `npm run seed`: Inserts catalogue data and creates the first admin user only if collections are empty.
+- `npm run seed`: Inserts catalogue data only if collections are empty.
+- `npm run admin:create -- --email you@example.com [--name "Name"] [--role admin|content]`: Creates an admin user with a random temporary password, printed once. First sign-in forces a password change. Add `--reset` to issue a new temporary password for an existing user.
 - `npm run seed -- --reset`: Drops and recreates catalogue content (preserves active customer bookings).
 - `npm run seed -- --reset --all`: Drops and regenerates everything including booking records.
 - `npm run seed:content`: Inserts sample guide profiles and blog posts into empty collections.
@@ -297,9 +297,7 @@ node scripts/copy-maplibre-worker.mjs # Prebuild hook to copy vendor maplibre wo
    - `MONGODB_URI`: Your MongoDB Atlas connection string.
    - `MONGODB_DB`: `palatrek`
    - `SITE_URL`: `https://your-domain.com` (must include `https://`)
-   - `SEED_ADMIN_EMAIL`: Admin email for seeding.
-   - `SEED_ADMIN_PASSWORD`: Strong password for the admin account.
-3. Deploy. Once deployed, run `npm run seed` and `npm run seed:content` locally pointing at the Atlas URI to populate the production catalogue.
+3. Deploy. Once deployed, run `npm run seed`, `npm run seed:content` and `npm run admin:create -- --email you@example.com` locally pointing at the Atlas URI to populate the production catalogue.
 
 ---
 

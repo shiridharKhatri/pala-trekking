@@ -10,7 +10,6 @@
 
 import { MongoClient, ObjectId } from "mongodb";
 import { readFileSync, existsSync } from "node:fs";
-import { scryptSync, randomBytes } from "node:crypto";
 
 for (const f of [".env.local", ".env"]) {
   if (!existsSync(f)) continue;
@@ -35,12 +34,6 @@ function photo(key, alt, caption) {
     caption: caption ?? "",
     credit: c ? `${c.author}, ${c.license}, via Wikimedia Commons` : "",
   };
-}
-
-export function hashPassword(pw) {
-  const salt = randomBytes(16);
-  const hash = scryptSync(pw, salt, 64, { N: 16384, r: 8, p: 1 });
-  return `scrypt$16384$8$1$${salt.toString("base64")}$${hash.toString("base64")}`;
 }
 
 const catalogue = ["gateways", "regions", "treks", "stayPoints", "experiences", "departures", "advisories", "settings", "pages", "faqs"];
@@ -389,14 +382,6 @@ if (await empty("faqs")) {
     { category: "Preparation", order: 1, published: true, question: "How fit do I need to be?", answer: "Each trek page states difficulty and daily walking hours honestly. Poon Hill is moderate; Everest Base Camp is strenuous and needs prior multi-day walking fitness." },
     { category: "Preparation", order: 2, published: true, question: "What permits are included?", answer: "National park and local permits required for your route are arranged by us where listed under \"Included\" on your trek page." },
   ]);
-}
-
-if (await empty("users")) {
-  const email = (process.env.SEED_ADMIN_EMAIL ?? "admin@palatrek.test").toLowerCase();
-  const pw = process.env.SEED_ADMIN_PASSWORD;
-  if (!pw) throw new Error("Set SEED_ADMIN_PASSWORD in .env.local");
-  await db.collection("users").insertOne({ email, name: "Administrator", role: "admin", passwordHash: hashPassword(pw), mustChangePassword: true, active: true, createdAt: now });
-  console.log("admin user created:", email);
 }
 
 await client.close();
